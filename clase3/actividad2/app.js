@@ -1,11 +1,12 @@
 const fs = require('fs');
+const filePath = './series.json';
 const prompt = require('prompt-sync')();
 
 function leerSerie () {
     if (!fs.existsSync('series.json')){
-        return [];
+        fs.writeFileSync(filePath, '[]');
     }
-    let data = fs.readFileSync('series.json', 'utf8');
+    let data = fs.readFileSync(filePath, 'utf8');
     return JSON.parse(data);
 
     /*fs.readFile ('series.JSON', 'utf8', (err, data) => {
@@ -21,16 +22,14 @@ function leerSerie () {
 
 
 function guardarSerie(series) {
-    fs.writeFileSync('series.json', JSON.stringify(series, null, 2));
+    fs.writeFileSync(filePath, JSON.stringify(series, null, 2));
 
     /*fs.writeFile('series.JSON', nuevaSerie, (err)=>{
         if(err) {
             console.error('Error al escribir el archivo', err);
             return;
         };*/
-    
-    console.log('Archivo guardado correctamente.');
-    
+        
 };
 
 
